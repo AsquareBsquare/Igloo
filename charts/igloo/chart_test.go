@@ -41,8 +41,8 @@ func images(out string) []string {
 func TestDefaultsKeepEveryImageAsWritten(t *testing.T) {
 	out := render(t)
 	want := map[string]int{
-		"ghcr.io/asqaurebsquare/igloo-server:latest":      1,
-		"ghcr.io/asqaurebsquare/igloo-provisioner:latest": 1,
+		"ghcr.io/asquarebsquare/igloo-server:latest":      1,
+		"ghcr.io/asquarebsquare/igloo-provisioner:latest": 1,
 		"postgres:16-alpine":                              2, // the database and the server's wait-for-database init container
 	}
 	got := map[string]int{}
@@ -142,7 +142,7 @@ func TestEnablingTheGatewayAddsItAndTellsTheServerWhereItIs(t *testing.T) {
 		"name: IGLOO_GUARD_KEY",
 		"readOnlyRootFilesystem: true",
 		"runAsNonRoot: true",
-		`"ghcr.io/asqaurebsquare/igloo-guard:latest"`,
+		`"ghcr.io/asquarebsquare/igloo-guard:latest"`,
 	} {
 		if !strings.Contains(out, want) {
 			t.Errorf("rendered chart lacks %q", want)
@@ -178,7 +178,7 @@ func TestGatewaySecretsComeFromTheChosenSource(t *testing.T) {
 
 func TestGatewayFollowsTheRegistryOverrideAndGetsPullSecrets(t *testing.T) {
 	out := render(t, "guard.enabled=true", "global.imageRegistry=harbor.corp/mirror", "global.imagePullSecrets[0]=regcred")
-	if !strings.Contains(out, `"harbor.corp/mirror/asqaurebsquare/igloo-guard:latest"`) {
+	if !strings.Contains(out, `"harbor.corp/mirror/asquarebsquare/igloo-guard:latest"`) {
 		t.Errorf("gateway image not moved to the internal registry: %v", images(out))
 	}
 	if n := strings.Count(out, "imagePullSecrets:"); n != 6 {
@@ -229,12 +229,12 @@ func TestSandboxImageIsPassedToTheServerAndFollowsTheRegistryOverride(t *testing
 	if strings.Contains(render(t), "IGLOO_SANDBOX_IMAGE") {
 		t.Error("no sandbox image configured, yet the server was told one")
 	}
-	out := render(t, "server.sandboxImage=ghcr.io/asqaurebsquare/igloo-workspace:latest")
-	if !regexp.MustCompile(`name: IGLOO_SANDBOX_IMAGE\s+value: "ghcr.io/asqaurebsquare/igloo-workspace:latest"`).MatchString(out) {
+	out := render(t, "server.sandboxImage=ghcr.io/asquarebsquare/igloo-workspace:latest")
+	if !regexp.MustCompile(`name: IGLOO_SANDBOX_IMAGE\s+value: "ghcr.io/asquarebsquare/igloo-workspace:latest"`).MatchString(out) {
 		t.Error("the configured sandbox image did not reach the server's environment")
 	}
-	moved := render(t, "server.sandboxImage=ghcr.io/asqaurebsquare/igloo-workspace:latest", "global.imageRegistry=harbor.corp/mirror")
-	if !strings.Contains(moved, `value: "harbor.corp/mirror/asqaurebsquare/igloo-workspace:latest"`) {
+	moved := render(t, "server.sandboxImage=ghcr.io/asquarebsquare/igloo-workspace:latest", "global.imageRegistry=harbor.corp/mirror")
+	if !strings.Contains(moved, `value: "harbor.corp/mirror/asquarebsquare/igloo-workspace:latest"`) {
 		t.Error("the sandbox image should follow the internal-registry override")
 	}
 }

@@ -2,10 +2,10 @@ apiVersion: v2
 name: igloo
 description: Igloo — self-hosted workspaces for AI agents and humans. Egress-guarded, credential-brokered, audited; idle workspaces sleep to $0 and wake in ~15s.
 type: application
-version: 0.2.1
-appVersion: "0.2.1"
+version: 0.2.2
+appVersion: "0.2.2"
 keywords:
   - devworkspace
   - remote-dev
   - terraform
-home: https://github.com/AsqaureBsquare/Igloo
+home: https://github.com/AsquareBsquare/Igloo

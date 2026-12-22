@@ -6,7 +6,7 @@
 
 server:
   image:
-    repository: ghcr.io/asqaurebsquare/igloo-server
+    repository: ghcr.io/asquarebsquare/igloo-server
     tag: main
     pullPolicy: Always
 
@@ -56,7 +56,7 @@ server:
 
 provisioner:
   image:
-    repository: ghcr.io/asqaurebsquare/igloo-provisioner
+    repository: ghcr.io/asquarebsquare/igloo-provisioner
     tag: main
     pullPolicy: Always
 
@@ -67,7 +67,7 @@ provisioner:
     region: us-east-1
 
   workspace:
-    image: ghcr.io/asqaurebsquare/igloo-workspace:main
+    image: ghcr.io/asquarebsquare/igloo-workspace:main
     tfStateBucket: igloo-ws-state-601804669600
 
   serviceAccount:

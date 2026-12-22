@@ -13,7 +13,7 @@ global:
 # ─── Server (control plane) ───────────────────────────────────────────────────
 server:
   image:
-    repository: ghcr.io/asqaurebsquare/igloo-server
+    repository: ghcr.io/asquarebsquare/igloo-server
     tag: latest
     pullPolicy: Always
 
@@ -40,7 +40,7 @@ server:
   # Image sandboxes (POST /api/sandboxes) run unless the caller names one. A sandbox behind the
   # egress gateway cannot install anything while it starts, so this image must already contain
   # curl and the tools your code needs. Igloo's workspace image does:
-  #   ghcr.io/asqaurebsquare/igloo-workspace:latest
+  #   ghcr.io/asquarebsquare/igloo-workspace:latest
   # Empty = the template's default image.
   sandboxImage: ""
   # RuntimeClass sandboxes run under unless the caller names one — e.g. "kata" for
@@ -127,7 +127,7 @@ server:
 guard:
   enabled: false
   image:
-    repository: ghcr.io/asqaurebsquare/igloo-guard
+    repository: ghcr.io/asquarebsquare/igloo-guard
     tag: latest
     pullPolicy: Always
   replicas: 1
@@ -166,7 +166,7 @@ postgresql:
 # ─── Provisioner (job executor) ───────────────────────────────────────────────
 provisioner:
   image:
-    repository: ghcr.io/asqaurebsquare/igloo-provisioner
+    repository: ghcr.io/asquarebsquare/igloo-provisioner
     tag: latest
     pullPolicy: Always
 
