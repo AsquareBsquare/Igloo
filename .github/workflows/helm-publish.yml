@@ -14,8 +14,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Pinned: newer Helm releases fail pushing to GHCR with
+      # 'failed to perform "Tag" on destination: sha256:... not found'.
       - name: Install Helm
         uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
 
       - name: Log in to GHCR
         run: echo "${{ secrets.GITHUB_TOKEN }}" | helm registry login ghcr.io -u ${{ github.actor }} --password-stdin
