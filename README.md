@@ -76,7 +76,7 @@ Agent / developer → igloo CLI, browser, or sandbox API
 The gateway needs a cluster that enforces NetworkPolicy (Cilium, Calico, GKE Dataplane V2, k3s, or the policy agents on EKS/AKS). `helm test igloo` proves yours does — run it.
 
 ```bash
-helm install igloo oci://ghcr.io/asquarebsquare/igloo --version 0.2.0 \
+helm install igloo oci://ghcr.io/asquarebsquare/igloo --version 0.2.1 \
   --set server.jwtSecret=$(openssl rand -hex 32) \
   --set provisioner.key=$(openssl rand -hex 32) \
   --set guard.enabled=true \
@@ -97,7 +97,7 @@ Notes:
 - **Sandbox image:** sandboxes cannot install packages at start-up (no network), so give them an image that has what they need: `--set server.sandboxImage=ghcr.io/asqaurebsquare/igloo-workspace:latest`.
 - **No default StorageClass** (bare EKS, some bare-metal): set `postgresql.storageClass` and `provisioner.workspace.stateStorageClass`.
 - **High availability:** `--set server.replicas=2` keeps Igloo up through deploys and pod loss (needs the PostgreSQL store; the chart refuses otherwise). Replicas forward to each other over an internal port that never touches your ingress. Design and failure semantics: `docs/HA-DESIGN.md`.
-- Chart 0.2.0 is the first release with the egress gateway, sandboxes and HA; older published versions predate them.
+- Chart 0.2.0+ is the first release with the egress gateway, sandboxes and HA; older published versions predate them.
 
 ### Organisation-wide baseline
 
